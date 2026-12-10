@@ -42,7 +42,7 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (1,'Carlos E. Antonio','carlos@gmail.com','39f289e0c8eb8d52f0ab9e44db4d9630','2026-11-19 14:28:47',NULL,1),(2,'Juan Pérez','j.perez@gmail.com','827ccb0eea8a706c4c34a16891f84e7b','2026-11-19 14:35:29','2026-11-19 14:35:29',1),(3,'Patricia Reyes','patty.reyes48@outlook.com','1e01ba3e07ac48cbdab2d3284d1dd0fa','2026-11-19 14:35:29','2026-11-19 14:35:29',1);
+INSERT INTO `usuarios` VALUES (1,'Jesus Y. Calderon','jesus@gmail.com','39f289e0c8eb8d52f0ab9e44db4d9630','2026-11-19 14:28:47',NULL,1),(2,'Juan Pérez','j.perez@gmail.com','827ccb0eea8a706c4c34a16891f84e7b','2026-11-19 14:35:29','2026-11-19 14:35:29',1),(3,'Patricia Reyes','patty.reyes48@outlook.com','1e01ba3e07ac48cbdab2d3284d1dd0fa','2026-11-19 14:35:29','2026-11-19 14:35:29',1);
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

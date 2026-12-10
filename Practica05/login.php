@@ -12,7 +12,7 @@ require_once 'config.php';
 $error = '';
 $usuario_ingresado = '';
 
-// Si existe una cookie de "Recordarme", precargar el nombre de usuario
+// Si existe una cookie de "Recordarme", precargar el correo electrónico
 if (isset($_COOKIE['sgtm_user'])) {
     $usuario_ingresado = $_COOKIE['sgtm_user'];
 }
@@ -26,13 +26,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($usuario_ingresado) || empty($password)) {
         $error = 'Por favor, completa todos los campos.';
     } else {
-        // Buscar usuario en la base de datos (consulta preparada contra inyección SQL)
-        $stmt = $pdo->prepare("SELECT id, usuario, password, nombre FROM usuarios WHERE usuario = :usuario LIMIT 1");
-        $stmt->execute(['usuario' => $usuario_ingresado]);
+        // Buscar usuario por email en la base de datos
+        $stmt = $pdo->prepare("SELECT id, email, password, nombre FROM usuarios WHERE email = :email LIMIT 1");
+        $stmt->execute(['email' => $usuario_ingresado]);
         $user = $stmt->fetch();
 
-        // Verificar contraseña encriptada con password_hash()
-        if ($user && password_verify($password, $user['password'])) {
+        // Verificar contraseña encriptada con md5() (o password_verify por compatibilidad)
+        if ($user && (md5($password) === $user['password'] || password_verify($password, $user['password']))) {
             // Regenerar ID de sesión por seguridad
             session_regenerate_id(true);
             $_SESSION['usuario_id'] = $user['id'];
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Manejar cookie de "Recordarme" (30 días)
             if ($recordarme) {
-                setcookie('sgtm_user', $user['usuario'], time() + (86400 * 30), "/");
+                setcookie('sgtm_user', $user['email'], time() + (86400 * 30), "/");
             } else {
                 setcookie('sgtm_user', '', time() - 3600, "/");
             }
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
     <style>
         /* Estilo integrado para alertas de error en PHP */
         .alert-error {
@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- Cabecera: Logotipo y Título -->
         <header class="brand-header">
             <div class="logo-container">
-                <img src="ruta-de-tu-logo.png" alt="Logo SGTM" class="brand-logo">
+                <img src="logotipo.png" alt="Logo SGTM" class="brand-logo">
             </div>
             <h1 class="system-title">
                 <span class="highlight">SGTM</span> - Sistema Gestor de<br>Talleres Mecánicos
@@ -122,19 +122,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="POST" class="login-form">
-                <!-- Campo Usuario -->
+                <!-- Campo Usuario (Correo) -->
                 <div class="form-group">
-                    <label for="username">Usuario</label>
+                    <label for="username">Correo electrónico</label>
                     <div class="input-wrapper">
                         <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg>
                         <input 
-                            type="text" 
+                            type="email" 
                             id="username" 
                             name="username" 
-                            placeholder="Ingresa tu usuario" 
+                            placeholder="Ingresa tu correo" 
                             value="<?= htmlspecialchars($usuario_ingresado, ENT_QUOTES, 'UTF-8') ?>" 
                             required
                         >

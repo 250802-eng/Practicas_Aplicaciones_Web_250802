@@ -11,8 +11,8 @@ if (!isset($_SESSION['usuario_id'])) {
     <meta charset="UTF-8">
     <title>Panel SGTM</title>
 </head>
-<body style="font-family: sans-serif; background: #061433; color: white; padding: 2rem;">
+<body style="font-family: sans-serif; background: #3c9648; color: white; padding: 2rem;">
     <h1>Bienvenido al sistema, <?= htmlspecialchars($_SESSION['usuario_nombre']) ?></h1>
-    <a href="logout.php" style="color: #00c4d6;">Cerrar sesión</a>
+    <a href="logout.php" style="color: #f9230c;">Cerrar sesión</a>
 </body>
 </html>

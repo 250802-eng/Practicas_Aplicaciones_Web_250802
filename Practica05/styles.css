@@ -1,15 +1,15 @@
 :root {
-    --bg-main: #061433;
-    --bg-gradient-center: #0c224f;
-    --card-bg: rgba(15, 34, 74, 0.78);
-    --card-border: rgba(45, 82, 150, 0.45);
-    --input-bg: #11234a;
-    --input-border: #243d70;
-    --cyan-primary: #00c4d6;
-    --cyan-hover: #00d8ec;
-    --text-white: #ffffff;
-    --text-muted: #93a5c6;
-    --text-placeholder: #7386a8;
+    --bg-main: #121316;
+    --bg-gradient-center: #24262c;
+    --card-bg: rgba(30, 32, 38, 0.85);
+    --card-border: rgba(249, 115, 22, 0.28);
+    --input-bg: #181a1f;
+    --input-border: #333742;
+    --cyan-primary: #f97316;
+    --cyan-hover: #fb923c;
+    --text-white: #f8fafc;
+    --text-muted: #9ca3af;
+    --text-placeholder: #6b7280;
 }
 
 * {
@@ -44,23 +44,12 @@ body {
     overflow: hidden;
 }
 
-/* Si tienes una imagen de fondo del taller para el lado izquierdo, descomenta esto:
-body::before {
-    content: "";
-    position: fixed;
-    top: 0; left: 0; width: 45%; height: 100%;
-    background: linear-gradient(to right, rgba(6, 20, 51, 0.4), var(--bg-main)), url('tu-fondo-taller.jpg') center/cover no-repeat;
-    opacity: 0.35;
-    z-index: 0;
-}
-*/
-
 /* Patrón de puntos decorativos */
 .dots-top-right, .dots-bottom-left {
     position: absolute;
     width: 220px;
     height: 220px;
-    background-image: radial-gradient(rgba(100, 145, 220, 0.22) 2px, transparent 2px);
+    background-image: radial-gradient(rgba(249, 115, 22, 0.2) 2px, transparent 2px);
     background-size: 16px 16px;
 }
 
@@ -85,7 +74,7 @@ body::before {
     right: -30px;
     width: 380px;
     height: 380px;
-    color: rgba(35, 68, 130, 0.18);
+    color: rgba(249, 115, 22, 0.08);
 }
 
 /* =========================================
@@ -117,7 +106,6 @@ body::before {
     max-width: 240px;
     height: auto;
     object-fit: contain;
-    /* Espacio reservado mientras colocas tu imagen */
     min-height: 90px; 
 }
 
@@ -143,7 +131,7 @@ body::before {
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 2rem;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
 }
 
 .card-header {
@@ -157,8 +145,8 @@ body::before {
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: rgba(0, 196, 214, 0.1);
-    border: 1px solid rgba(0, 196, 214, 0.5);
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.5);
     color: var(--cyan-primary);
     display: flex;
     align-items: center;
@@ -225,7 +213,7 @@ body::before {
 
 .input-wrapper input:focus {
     border-color: var(--cyan-primary);
-    box-shadow: 0 0 0 3px rgba(0, 196, 214, 0.15);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
 }
 
 .toggle-password {
@@ -311,7 +299,7 @@ body::before {
 .btn-submit {
     width: 100%;
     height: 46px;
-    background: linear-gradient(90deg, #00b8c9 0%, #00d2e6 100%);
+    background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
     border: none;
     border-radius: 8px;
     color: var(--text-white);
@@ -323,13 +311,13 @@ body::before {
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    box-shadow: 0 4px 15px rgba(0, 196, 214, 0.3);
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35);
     transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
 }
 
 .btn-submit:hover {
-    filter: brightness(1.06);
-    box-shadow: 0 6px 20px rgba(0, 196, 214, 0.45);
+    filter: brightness(1.08);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
 }
 
 .btn-submit:active {
